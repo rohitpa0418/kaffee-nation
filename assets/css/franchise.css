@@ -1,0 +1,248 @@
+/* Franchise specific styling */
+.franchise-hero {
+  position: relative;
+  min-height: 80vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 8rem 2rem 4rem;
+  overflow: hidden;
+  background: var(--color-bg);
+}
+
+.franchise-hero::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-image: url('https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=1600&q=80&auto=format');
+  background-size: cover;
+  background-position: center;
+  opacity: 0.08;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.franchise-hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 900px;
+}
+
+.franchise-hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 6vw, 5.5rem);
+  line-height: 1.1;
+  color: var(--color-primary);
+  margin-bottom: 1.5rem;
+}
+
+.franchise-hero-subtitle {
+  font-size: var(--fs-xl);
+  color: var(--color-text-light);
+  margin-bottom: 3rem;
+}
+
+.franchise-hero-buttons {
+  display: flex;
+  gap: 1.5rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* Feature Cards */
+.franchise-features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+  margin-top: 4rem;
+}
+
+.feature-card {
+  background: var(--color-bg);
+  border: 1px solid rgba(200,169,126,0.15);
+  border-radius: 1.5rem;
+  padding: 3rem 2rem;
+  text-align: center;
+  transition: all 0.4s ease;
+  box-shadow: var(--shadow-sm);
+}
+
+.feature-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-xl);
+  border-color: var(--color-accent);
+}
+
+.feature-icon {
+  font-size: 3.5rem;
+  margin-bottom: 1.5rem;
+  display: inline-block;
+  background: linear-gradient(135deg, var(--color-accent), #e6b87d);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 4px 6px rgba(200,169,126,0.2));
+}
+
+/* Enquiry Form section */
+.enquiry-container {
+  max-width: 800px;
+  margin: 0 auto;
+  background: var(--color-bg);
+  padding: 4rem;
+  border-radius: 2rem;
+  box-shadow: var(--shadow-xl);
+  border: 1px solid rgba(200,169,126,0.2);
+  position: relative;
+  overflow: hidden;
+}
+
+@media (max-width: 768px) {
+  .enquiry-container {
+    padding: 2.5rem 1.5rem;
+  }
+}
+
+.enquiry-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+@media (max-width: 600px) {
+  .enquiry-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.form-group {
+  margin-bottom: 1.5rem;
+  text-align: left;
+}
+
+.form-group.full-width {
+  grid-column: 1 / -1;
+}
+
+.form-label {
+  display: block;
+  font-size: var(--fs-sm);
+  color: var(--color-text-light);
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+}
+
+.form-input, .form-select, .form-textarea {
+  width: 100%;
+  padding: 1rem 1.2rem;
+  border-radius: 0.75rem;
+  border: 1px solid rgba(200,169,126,0.3);
+  background: var(--color-highlight);
+  color: var(--color-text);
+  font-family: inherit;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+.form-input:focus, .form-select:focus, .form-textarea:focus {
+  outline: none;
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 4px rgba(200,169,126,0.1);
+  background: var(--color-bg);
+}
+
+.form-textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+/* Brochure Banner */
+.brochure-banner {
+  background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+  color: #fff;
+  border-radius: 2rem;
+  padding: 5rem 2rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  margin: 5rem 0;
+  box-shadow: var(--shadow-xl);
+}
+
+.brochure-banner::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=800&q=80&auto=format') center/cover;
+  opacity: 0.15;
+  mix-blend-mode: overlay;
+}
+
+.brochure-banner-content {
+  position: relative;
+  z-index: 1;
+}
+
+/* Sticky CTA Mobile */
+.sticky-cta-wrap {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .sticky-cta-wrap {
+    display: block;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: var(--color-bg);
+    padding: 1rem;
+    box-shadow: 0 -4px 20px rgba(0,0,0,0.1);
+    z-index: 99;
+    text-align: center;
+    border-top: 1px solid rgba(200,169,126,0.2);
+  }
+  
+  .sticky-cta-wrap .btn {
+    width: 100%;
+  }
+
+  body {
+    padding-bottom: 80px; /* Space for sticky CTA */
+  }
+  
+  /* Hide the whatsapp button on mobile franchise page to avoid overlapping the CTA */
+  .whatsapp-btn {
+    bottom: 90px;
+  }
+}
+
+/* Contact Strip */
+.franchise-contact-strip {
+  display: flex;
+  gap: 1.5rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 3.5rem;
+}
+.contact-chip {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 2rem;
+  border-radius: 100px;
+  background: var(--color-highlight);
+  color: var(--color-text);
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  border: 1px solid rgba(200,169,126,0.2);
+}
+.contact-chip:hover {
+  background: var(--color-accent);
+  color: #fff;
+  border-color: var(--color-accent);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}

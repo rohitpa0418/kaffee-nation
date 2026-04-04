@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Kaffee Nation | An Aesthetic Cafe Experience</title>
+  <meta name="description" content="The Kaffee Nation is an aesthetic cafe experience across Kalyan and Ambernath with specialty coffee, food, menu pages, loyalty, and premium branch spaces.">
+  <meta name="keywords" content="The Kaffee Nation, Kalyan cafe, Ambernath cafe, coffee shop, specialty coffee, cafe menu">
+  <meta property="og:title" content="The Kaffee Nation | An Aesthetic Cafe Experience">
+  <meta property="og:description" content="Crafted with soul since 2023. Explore branches, menu, gallery, loyalty, and contact details.">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#FAF7F2">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" href="/assets/images/brand/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400&family=Inter:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/global.css">
+  <link rel="stylesheet" href="/assets/css/animations.css">
+  <link rel="stylesheet" href="/assets/css/components.css?v=20260403-selling-ready">
+  <link rel="stylesheet" href="/assets/css/darkmode.css">
+  <style>
+    .page-top-shell {
+      position: fixed;
+      inset: 0 0 auto 0;
+      z-index: calc(var(--z-sticky) + 2);
+    }
+    .navbar.home-nav {
+      top: 56px;
+      background: rgba(44, 24, 15, 0.28);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+    .navbar.home-nav.scrolled {
+      top: 0;
+      background: rgba(31, 17, 10, 0.92);
+    }
+    .home-brand-logo {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      object-fit: cover;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.24);
+    }
+    .hero.home-hero {
+      min-height: 100vh;
+    }
+    .hero.home-hero .hero-bg-image {
+      background-image: url("https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1800&q=80");
+      background-position: center center;
+      opacity: 0.96;
+    }
+    .hero.home-hero::before {
+      background: linear-gradient(rgba(53, 29, 18, 0.46), rgba(32, 18, 11, 0.7));
+    }
+    .offer-link-inline {
+      color: var(--color-primary);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      font-family: var(--font-mono);
+      font-size: var(--fs-xs);
+    }
+    .hero-subtitle {
+      margin-inline: auto;
+      max-width: 760px;
+    }
+    .hero-cta .btn {
+      min-width: 190px;
+    }
+    .hero-cta .btn-ghost {
+      background: rgba(255, 247, 240, 0.08);
+      border-color: rgba(200, 169, 126, 0.38);
+      color: rgba(240, 230, 211, 0.95);
+    }
+    .hero-cta .btn-ghost:hover {
+      background: rgba(255, 247, 240, 0.15);
+    }
+    .hero-order-panel {
+      margin: 1.2rem auto 0;
+      width: min(820px, 100%);
+      padding: 0.9rem 1rem;
+      border-radius: 22px;
+      background: linear-gradient(180deg, rgba(28, 16, 10, 0.62), rgba(28, 16, 10, 0.42));
+      border: 1px solid rgba(200, 169, 126, 0.18);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.18);
+    }
+    .hero-order-copy {
+      text-align: center;
+      margin-bottom: 0.75rem;
+    }
+    .hero-order-label {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.38rem 0.8rem;
+      border-radius: 999px;
+      background: rgba(200, 169, 126, 0.14);
+      border: 1px solid rgba(200, 169, 126, 0.22);
+      color: #F0E6D3;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      margin-bottom: 0.45rem;
+    }
+    .hero-order-copy p {
+      margin: 0;
+      color: rgba(240, 230, 211, 0.74);
+      font-size: 0.95rem;
+    }
+    .hero-order-actions {
+      display: flex;
+      justify-content: center;
+      gap: 0.7rem;
+      flex-wrap: wrap;
+    }
+    .hero-order-btn {
+      min-width: 190px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      padding: 0.8rem 1rem;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: transform var(--transition-spring), box-shadow var(--transition-base), background var(--transition-base);
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.14);
+    }
+    .hero-order-btn:hover {
+      transform: translateY(-2px);
+    }
+    .hero-order-btn--takeaway {
+      background: linear-gradient(135deg, #F0E6D3 0%, #D9B680 100%);
+      color: #2A170F;
+    }
+    .hero-order-btn--zomato {
+      background: #E23744;
+      color: #fff;
+    }
+    .hero-order-btn--swiggy {
+      background: #FC8019;
+      color: #fff;
+    }
+    .hero-order-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.18);
+      font-size: 0.72rem;
+      font-family: var(--font-mono);
+      letter-spacing: 0.08em;
+      flex-shrink: 0;
+    }
+    .home-section-space {
+      padding-top: clamp(5rem, 8vw, 6rem);
+    }
+    .about-story-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: clamp(2rem, 5vw, 4rem);
+      align-items: center;
+      max-width: 1080px;
+      margin: 3rem auto 0;
+    }
+    .about-story-image-wrap {
+      position: relative;
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: var(--shadow-xl);
+      min-height: 480px;
+      background: var(--color-highlight);
+    }
+    .about-story-image-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .about-story-image-wrap::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(26,15,10,0.02), rgba(26,15,10,0.2));
+      pointer-events: none;
+    }
+    .about-story-copy {
+      display: grid;
+      gap: 1rem;
+    }
+    .about-story-copy p {
+      font-size: var(--fs-md);
+      line-height: 1.9;
+      color: var(--color-text-light);
+      margin: 0;
+    }
+    .about-story-note {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      padding: 0.8rem 1rem;
+      border-radius: var(--radius-full);
+      background: rgba(200, 169, 126, 0.1);
+      border: 1px solid rgba(200, 169, 126, 0.22);
+      font-family: var(--font-mono);
+      font-size: var(--fs-xs);
+      color: var(--color-accent);
+      letter-spacing: 0.06em;
+      width: fit-content;
+      margin-top: 0.5rem;
+    }
+    .about-story-title {
+      font-family: var(--font-display);
+      font-size: clamp(3rem, 6vw, 5rem);
+      line-height: 0.94;
+      color: #F2E8D9;
+      margin: 0 0 1.25rem;
+    }
+    .about-divider {
+      width: 78px;
+      height: 3px;
+      border-radius: 999px;
+      background: var(--color-accent);
+      margin-bottom: 2rem;
+    }
+    .about-floating-card {
+      position: absolute;
+      padding: 1rem 1.25rem;
+      border-radius: 24px;
+      background: rgba(255, 252, 247, 0.96);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.16);
+      color: #7A5B3D;
+      font-family: var(--font-mono);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .about-floating-card strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      color: #C8A97E;
+      letter-spacing: 0;
+      text-transform: none;
+      margin-top: 0.4rem;
+    }
+    .about-floating-card--top {
+      top: 30px;
+      left: -22px;
+    }
+    .about-floating-card--mid {
+      right: -30px;
+      top: 42%;
+    }
+    .about-floating-card--mid strong {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .about-thumb {
+      position: absolute;
+      right: -10px;
+      bottom: -20px;
+      width: 230px;
+      aspect-ratio: 1 / 1;
+      border-radius: 26px;
+      overflow: hidden;
+      border: 6px solid #120A06;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.28);
+      background: #120A06;
+    }
+    .about-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .about-stats-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2rem;
+      padding-top: 2.5rem;
+      margin-top: 2rem;
+      border-top: 1px solid rgba(200, 169, 126, 0.18);
+    }
+    .about-stat-item {
+      text-align: left;
+    }
+    .about-stat-item strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: clamp(2.6rem, 4vw, 4rem);
+      color: #C8A97E;
+      line-height: 1;
+      margin-bottom: 0.55rem;
+    }
+    .about-stat-item span {
+      font-family: var(--font-mono);
+      font-size: var(--fs-xs);
+      color: rgba(200, 169, 126, 0.72);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+    .about-videos {
+      margin-top: 3rem;
+    }
+    .about-videos-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.4rem;
+    }
+    .about-videos-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 3vw, 2.4rem);
+      color: #F2E8D9;
+    }
+    .about-videos-copy {
+      margin: 0;
+      font-family: var(--font-mono);
+      font-size: var(--fs-xs);
+      color: rgba(200, 169, 126, 0.72);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    .about-videos-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0.8rem;
+    }
+    .about-video-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 18px;
+      background: rgba(255, 252, 247, 0.04);
+      border: 1px solid rgba(200, 169, 126, 0.16);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.16);
+    }
+    .about-video-card video {
+      display: block;
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+    }
+    .marquee-story {
+      background: #1A0F0A;
+      border-top: 1px solid rgba(200, 169, 126, 0.14);
+      border-bottom: 1px solid rgba(200, 169, 126, 0.14);
+      overflow: hidden;
+    }
+    .marquee-story-inner {
+      display: flex;
+      width: max-content;
+      animation: marqueeSlide 34s linear infinite;
+    }
+    .marquee-story-track {
+      display: flex;
+      gap: 2rem;
+      padding: 1rem 0;
+      white-space: nowrap;
+      min-width: max-content;
+      font-family: var(--font-mono);
+      font-size: var(--fs-sm);
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: rgba(200, 169, 126, 0.62);
+    }
+    .marquee-story-track span::after {
+      content: "•";
+      margin-left: 2rem;
+      color: rgba(200, 169, 126, 0.34);
+    }
+    .gallery-title-large {
+      font-family: var(--font-display);
+      font-size: clamp(2.8rem, 6vw, 5rem);
+      line-height: 0.96;
+      color: #F2E8D9;
+      margin: 0;
+      text-align: center;
+    }
+    .tag-gallery {
+      margin-top: 3rem;
+      overflow: hidden;
+    }
+    .tag-gallery-row {
+      display: flex;
+      width: max-content;
+      gap: 0.95rem;
+      margin-bottom: 0.95rem;
+      animation: tagGallerySlide 34s linear infinite;
+    }
+    .tag-gallery-row:last-child {
+      margin-bottom: 0;
+      animation-duration: 38s;
+    }
+    .tag-gallery-item {
+      flex: 0 0 250px;
+      position: relative;
+      overflow: hidden;
+      border-radius: 28px;
+      background: rgba(255, 252, 247, 0.03);
+      cursor: pointer;
+    }
+    .tag-gallery-item img {
+      border-radius: 28px;
+      transition: transform 0.5s ease, filter 0.5s ease;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      box-shadow: var(--shadow-md);
+      display: block;
+    }
+    .tag-gallery-item:hover img {
+      transform: scale(1.06);
+      filter: saturate(1.04);
+    }
+    .gallery-cta-row {
+      text-align: center;
+      margin-top: 2.5rem;
+    }
+    @keyframes marqueeSlide {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+    @keyframes tagGallerySlide {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+    @media (max-width: 900px) {
+      .navbar.home-nav { top: 64px; }
+      .hero-cta .btn { min-width: 160px; }
+      .about-story-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero-order-panel {
+        padding: 0.85rem;
+      }
+      .hero-order-btn {
+        min-width: 100%;
+      }
+      .about-story-image-wrap {
+        min-height: 360px;
+      }
+      .about-floating-card--top,
+      .about-floating-card--mid,
+      .about-thumb {
+        position: static;
+      }
+      .about-thumb {
+        width: 180px;
+        margin-top: 1rem;
+      }
+      .about-stats-row {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .about-videos-header {
+        display: grid;
+      }
+      .about-videos-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .tag-gallery-item {
+        flex-basis: 180px;
+      }
+    }
+  </style>
+  <script>
+    (function () {
+      const saved = localStorage.getItem('kn_theme');
+      const sys = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', saved || sys);
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div class="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" aria-hidden="true"></div>
+  <div class="cursor-label" aria-hidden="true">Explore</div>
+  <div class="page-curtain" aria-hidden="true"></div>
+
+  <div class="page-top-shell">
+    <section id="offersBanner" class="offers-banner" aria-label="Current offer">
+      <div class="offers-banner-content">
+        <span class="offers-text">Combo Deal: Any Cold Coffee + Garlic Bread = Just Rs 199!</span>
+        <a href="#menu" class="offer-link-inline">View All Offers</a>
+      </div>
+      <button class="offers-close" aria-label="Close offers banner">x</button>
+    </section>
+
+    <header>
+      <nav class="navbar transparent on-dark home-nav" role="navigation" aria-label="Main navigation">
+        <div class="navbar-inner">
+          <a href="/index.html" class="navbar-logo">
+            <img src="/assets/images/MainLogo.jpg" alt="The Kaffee Nation" class="home-brand-logo">
+            <div class="logo-text">The Kaffee Nation <span>Kalyan & Ambernath</span></div>
+          </a>
+          <ul class="nav-links">
+            <li><a href="#about" class="nav-link">About</a></li>
+            <li><a href="#menu" class="nav-link">Menu</a></li>
+            <li><a href="#gallery" class="nav-link">Gallery</a></li>
+            <li><a href="#branches" class="nav-link">Branches</a></li>
+            <li><a href="#loyalty" class="nav-link">Loyalty</a></li>
+            <li><a href="/franchise.html" class="nav-link">Franchise</a></li>
+            <li><a href="#contact" class="nav-link">Contact</a></li>
+          </ul>
+          <div class="nav-controls">
+            <div class="branch-dropdown">
+              <button class="branch-dropdown-btn" type="button" aria-label="Our branches">
+                <span>Our Branches</span>
+                <span>v</span>
+              </button>
+              <div class="branch-dropdown-menu">
+                <a href="/branches/sai-chowk.html" class="branch-dropdown-item" data-transition>
+                  <span class="branch-dot"></span>
+                  <div class="branch-info">
+                    <h4>Sai Chowk</h4>
+                    <p>Kalyan</p>
+                  </div>
+                </a>
+                <a href="/branches/birla-college.html" class="branch-dropdown-item" data-transition>
+                  <span class="branch-dot"></span>
+                  <div class="branch-info">
+                    <h4>Birla College</h4>
+                    <p>Kalyan</p>
+                  </div>
+                </a>
+                <a href="/branches/ambernath.html" class="branch-dropdown-item" data-transition>
+                  <span class="branch-dot"></span>
+                  <div class="branch-info">
+                    <h4>Ambernath</h4>
+                    <p>Now Open</p>
+                  </div>
+                </a>
+              </div>
+            </div>
+            <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+              <span class="moon-icon">Moon</span><span class="sun-icon">Sun</span>
+            </button>
+            <a href="/branches/sai-chowk.html#reservation" class="nav-reserve-btn hide-mobile" data-transition>Reserve Table</a>
+            <button class="hamburger hide-desktop" id="hamburger" aria-label="Open menu" aria-expanded="false">
+              <span></span><span></span><span></span>
+            </button>
+          </div>
+        </div>
+      </nav>
+
+      <div class="mobile-menu" id="mobileMenu">
+        <ul class="mobile-nav-links">
+          <li class="mobile-nav-item nav-item"><a href="#about" class="mobile-nav-link">About</a></li>
+          <li class="mobile-nav-item nav-item"><a href="#menu" class="mobile-nav-link">Menu</a></li>
+          <li class="mobile-nav-item nav-item"><a href="#gallery" class="mobile-nav-link">Gallery</a></li>
+          <li class="mobile-nav-item nav-item"><a href="#branches" class="mobile-nav-link">Branches</a></li>
+          <li class="mobile-nav-item nav-item"><a href="#loyalty" class="mobile-nav-link">Loyalty</a></li>
+          <li class="mobile-nav-item nav-item"><a href="#contact" class="mobile-nav-link">Contact</a></li>
+        </ul>
+      </div>
+    </header>
+  </div>
+
+  <main id="main">
+    <section class="hero home-hero" id="home" aria-label="Homepage hero">
+      <div class="hero-bg"></div>
+      <div class="hero-bg-image"></div>
+      <div class="hero-vignette"></div>
+      <div class="hero-radial-glow"></div>
+      <div class="hero-content">
+        <span class="hero-eyebrow">Crafted With Soul &middot; Est. 2023</span>
+        <p class="hero-subtitle">An Aesthetic Cafe Experience</p>
+        <div class="hero-badges" aria-label="Highlights">
+          <span class="hero-badge">4.7+ Rated</span>
+          <span class="hero-badge">3 Locations</span>
+          <span class="hero-badge">Kalyan & Ambernath</span>
+        </div>
+        <div class="hero-cta">
+          <a href="#branches" class="btn btn-primary btn-lg">Explore Branches</a>
+          <a href="#menu" class="btn btn-secondary btn-lg">View Menu</a>
+          <a href="#contact" class="btn btn-ghost btn-lg">Find Us</a>
+        </div>
+        <div class="hero-order-panel" aria-label="Order online options">
+          <div class="hero-order-copy">
+            <span class="hero-order-label">Take Away First Priority</span>
+            <p>Fast pickup first. Online ordering also available.</p>
+          </div>
+          <div class="hero-order-actions">
+            <a href="#contact" class="hero-order-btn hero-order-btn--takeaway">
+              <span class="hero-order-icon">TK</span>
+              <span>Take Away From Store</span>
+            </a>
+            <a href="https://www.zomato.com/mumbai/the-kaffee-nation-kalyan-thane/order" target="_blank" rel="noopener" class="hero-order-btn hero-order-btn--zomato">
+              <span class="hero-order-icon">ZO</span>
+              <span>Order on Zomato</span>
+            </a>
+            <a href="https://www.swiggy.com/city/mumbai/the-kaffee-nation-kalyan-rest757865?utm_source=GooglePlaceOrder&utm_campaign=GoogleMap&is_retargeting=true&media_source=GooglePlaceOrder" target="_blank" rel="noopener" class="hero-order-btn hero-order-btn--swiggy">
+              <span class="hero-order-icon">SW</span>
+              <span>Order on Swiggy</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="scroll-hint" aria-hidden="true">
+        <span class="scroll-hint-text">Scroll To Explore</span>
+        <div class="scroll-arrow"></div>
+      </div>
+    </section>
+
+    <section class="marquee-story" aria-label="Brand values">
+      <div class="marquee-story-inner">
+        <div class="marquee-story-track">
+          <span>Premium Brews</span>
+          <span>Aesthetic Spaces</span>
+          <span>Coffee</span>
+          <span>Community</span>
+          <span>Comfort</span>
+          <span>Crafted In Kalyan</span>
+          <span>The Kaffee Nation</span>
+          <span>Premium Brews</span>
+          <span>Aesthetic Spaces</span>
+          <span>Drinks</span>
+          <span>Every Cup Tells A Story</span>
+          <span>Good Vibes Only</span>
+          <span>Your Vibe</span>
+          <span>Your Table</span>
+          <span>Your Kaffee Nation</span>
+          <span>Cold Coffee</span>
+          <span>Specialty Drinks</span>
+        </div>
+        <div class="marquee-story-track" aria-hidden="true">
+          <span>Premium Brews</span>
+          <span>Aesthetic Spaces</span>
+          <span>Coffee</span>
+          <span>Community</span>
+          <span>Comfort</span>
+          <span>Crafted In Kalyan</span>
+          <span>The Kaffee Nation</span>
+          <span>Premium Brews</span>
+          <span>Aesthetic Spaces</span>
+          <span>Drinks</span>
+          <span>Every Cup Tells A Story</span>
+          <span>Good Vibes Only</span>
+          <span>Your Vibe</span>
+          <span>Your Table</span>
+          <span>Your Kaffee Nation</span>
+          <span>Cold Coffee</span>
+          <span>Specialty Drinks</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section bg-linen home-section-space" id="about" aria-labelledby="about-title">
+      <div class="container">
+        <div class="section-header" data-animate="fade-up">
+          <span class="eyebrow">Our Story</span>
+        </div>
+        <div class="about-story-grid">
+          <div class="about-story-image-wrap" data-animate="fade-right">
+            <img src="/assets/images/branches/khadakpada1.jpeg" alt="Khadakpada cafe interior and Kaffee Nation atmosphere" loading="lazy">
+            <div class="about-floating-card about-floating-card--top">
+              Happy Customers
+              <strong>10K+ Cups</strong>
+            </div>
+            <div class="about-floating-card about-floating-card--mid">
+              Google Rating
+              <strong>&#9733; 4.7</strong>
+            </div>
+            <div class="about-thumb">
+              <img src="/assets/images/drinksnaks/p1.jpeg" alt="Coffee preparation at The Kaffee Nation" loading="lazy">
+            </div>
+          </div>
+          <div class="about-story-copy" data-animate="fade-left">
+            <h2 class="about-story-title" id="about-title">More Than Coffee.<br>A Culture.</h2>
+            <div class="about-divider"></div>
+            <p>
+              Born in the heart of Kalyan in 2023, The Kaffee Nation was built on a simple belief - that every cup of coffee should be an experience worth remembering.
+            </p>
+            <p>
+              We did not just open a cafe; we created a community gathering place where stories are shared, friendships are made, and ambitions are fuelled.
+            </p>
+            <p>
+              From our first branch at Sai Chowk to the social hub at Birla College and our growing presence in Ambernath, every location carries the same soul: warmth, craft, and an obsession with getting every detail right.
+            </p>
+            <div class="mood-tags">
+              <span class="mood-tag">Cozy</span>
+              <span class="mood-tag">Aesthetic</span>
+              <span class="mood-tag">Community</span>
+              <span class="mood-tag">Crafted</span>
+              <span class="mood-tag">Vibes</span>
+            </div>
+            <div class="about-stats-row">
+              <div class="about-stat-item">
+                <strong>10K+</strong>
+                <span>Cups Served</span>
+              </div>
+              <div class="about-stat-item">
+                <strong>4.7&#9733;</strong>
+                <span>Google Rating</span>
+              </div>
+              <div class="about-stat-item">
+                <strong>3</strong>
+                <span>Locations</span>
+              </div>
+              <div class="about-stat-item">
+                <strong>2023</strong>
+                <span>Established</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="about-videos" data-animate="fade-up">
+          <div class="about-videos-header">
+            <h3 class="about-videos-title">Our Journey In Motion</h3>
+            <p class="about-videos-copy">9 brand moments from Kaffee Nation</p>
+          </div>
+          <div class="about-videos-grid">
+            <div class="about-video-card"><video autoplay muted loop playsinline preload="metadata"><source src="/assets/videos/vid1.mp4" type="video/mp4"></video></div>
+            <div class="about-video-card"><video autoplay muted loop playsinline preload="metadata"><source src="/assets/videos/vid2.mp4" type="video/mp4"></video></div>
+            <div class="about-video-card"><video autoplay muted loop playsinline preload="metadata"><source src="/assets/videos/vid3.mp4" type="video/mp4"></video></div>
+            <div class="about-video-card"><video autoplay muted loop playsinline preload="metadata"><source src="/assets/videos/vid4.mp4" type="video/mp4"></video></div>
+            <div class="about-video-card"><video autoplay muted loop playsinline preload="metadata"><source src="/assets/videos/vid5.mp4" type="video/mp4"></video></div>
+            <div class="about-video-card"><video autoplay muted loop playsinline preload="metadata"><source src="/assets/videos/vid6.mp4" type="video/mp4"></video></div>
+            <div class="about-video-card"><video autoplay muted loop playsinline preload="metadata"><source src="/assets/videos/vid7.mp4" type="video/mp4"></video></div>
+            <div class="about-video-card"><video autoplay muted loop playsinline preload="metadata"><source src="/assets/videos/vid8.mp4" type="video/mp4"></video></div>
+            <div class="about-video-card"><video autoplay muted loop playsinline preload="metadata"><source src="/assets/videos/vid9.mp4" type="video/mp4"></video></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section bg-warm-gradient" id="branches" aria-labelledby="branches-title">
+      <div class="container">
+        <div class="section-header" data-animate="fade-up">
+          <span class="eyebrow">Three Locations · One Experience</span>
+          <h2 class="section-title" id="branches-title">Find Your Nearest<br>Kaffee Nation</h2>
+          <p class="section-subtitle" style="margin:0 auto">Each branch has its own personality. All share the same soul.</p>
+        </div>
+
+        <div class="branches-grid">
+          <article class="branch-card" data-animate="fade-up" data-delay="1">
+            <div class="branch-card-bg branch-card-bg--logo" aria-hidden="true">
+              <img src="/assets/images/branches/saichowklogo.png" alt="" class="branch-card-logo branch-card-logo--sai">
+            </div>
+            <div class="branch-card-overlay" aria-hidden="true"></div>
+            <div class="card-glow-border" aria-hidden="true"></div>
+            <div class="branch-card-content">
+              <div class="branch-card-top">
+                <span class="badge badge-open" role="status">Open Now</span>
+                <span class="badge badge-glass">Sai Chowk</span>
+              </div>
+              <div class="branch-card-bottom">
+                <div class="branch-card-divider"></div>
+                <span class="branch-card-eyebrow">The Kaffee Nation · Branch 01</span>
+                <h3 class="branch-card-name">Kalyan -<br>Sai Chowk</h3>
+                <p class="branch-card-tagline">"The Original Location"</p>
+                <div class="branch-card-meta">
+                  <span>4.7</span>
+                  <span>Barave Road</span>
+                </div>
+                <div class="branch-card-preview">
+                  <span class="preview-item">Coffee</span>
+                  <span class="preview-item">Shakes</span>
+                  <span class="preview-item">Food</span>
+                </div>
+                <div class="branch-card-phone">+91 86898 47120</div>
+                <a href="/branches/sai-chowk.html" class="branch-cta-btn" data-transition aria-label="Explore Sai Chowk branch">Explore This Branch</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="branch-card" data-animate="fade-up" data-delay="2">
+            <div class="branch-card-bg branch-card-bg--logo" aria-hidden="true">
+              <img src="/assets/images/branches/birlacollegelogo.webp" alt="" class="branch-card-logo branch-card-logo--birla">
+            </div>
+            <div class="branch-card-overlay" aria-hidden="true"></div>
+            <div class="card-glow-border" aria-hidden="true"></div>
+            <div class="branch-card-content">
+              <div class="branch-card-top">
+                <span class="badge badge-open" role="status">Open Now</span>
+                <span class="badge badge-glass">Birla College</span>
+              </div>
+              <div class="branch-card-bottom">
+                <div class="branch-card-divider"></div>
+                <span class="branch-card-eyebrow">The Kaffee Nation · Branch 02</span>
+                <h3 class="branch-card-name">Kalyan -<br>Birla College</h3>
+                <p class="branch-card-tagline">"The Social Hub"</p>
+                <div class="branch-card-meta">
+                  <span>4.6</span>
+                  <span>Birla College Road</span>
+                </div>
+                <div class="branch-card-preview">
+                  <span class="preview-item">Coffee</span>
+                  <span class="preview-item">Study</span>
+                  <span class="preview-item">Bites</span>
+                </div>
+                <div class="branch-card-phone">+91 87671 74400</div>
+                <a href="/branches/birla-college.html" class="branch-cta-btn" data-transition aria-label="Explore Birla College branch">Explore This Branch</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="branch-card" data-animate="fade-up" data-delay="3">
+            <div class="branch-card-bg branch-card-bg--logo" aria-hidden="true">
+              <img src="/assets/images/branches/ambernathlogo.jpg" alt="" class="branch-card-logo branch-card-logo--ambernath">
+            </div>
+            <div class="branch-card-overlay" aria-hidden="true"></div>
+            <div class="card-glow-border" aria-hidden="true"></div>
+            <div class="branch-card-content">
+              <div class="branch-card-top">
+                <span class="badge badge-open" role="status">Open Now</span>
+                <span class="badge badge-glass">Ambernath</span>
+              </div>
+              <div class="branch-card-bottom">
+                <div class="branch-card-divider"></div>
+                <span class="branch-card-eyebrow">The Kaffee Nation · Branch 03</span>
+                <h3 class="branch-card-name">Ambernath</h3>
+                <p class="branch-card-tagline">"The Rising Star"</p>
+                <div class="branch-card-meta">
+                  <span>12:00 PM - 12:00 AM</span>
+                  <span>Station Road</span>
+                </div>
+                <div class="branch-card-preview">
+                  <span class="preview-item">Coffee</span>
+                  <span class="preview-item">Fresh</span>
+                  <span class="preview-item">Now Open</span>
+                </div>
+                <div class="branch-card-phone">+91 86898 47120</div>
+                <a href="/branches/ambernath.html" class="branch-cta-btn" data-transition aria-label="Explore Ambernath branch">Explore This Branch</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="menu" style="background:var(--color-highlight)" aria-labelledby="menu-title">
+      <div class="container">
+        <div class="section-header" data-animate="fade-up">
+          <h2 class="section-title" id="menu-title" style="font-weight:800">Our Full Menu</h2>
+        </div>
+        <div style="margin-top:4rem">
+          <div class="menu-gallery" style="display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;">
+            <div class="menu-gallery-item" data-lightbox data-src="/assets/menu/menu1.png" data-name="Menu Page 1" style="position:relative;aspect-ratio:3/4;border-radius:var(--radius-2xl);overflow:hidden;box-shadow:var(--shadow-lg);cursor:pointer;"><img src="/assets/menu/menu1.png" alt="Menu Page 1" style="width:100%;height:100%;object-fit:cover;"></div>
+            <div class="menu-gallery-item" data-lightbox data-src="/assets/menu/menu2.png" data-name="Menu Page 2" style="position:relative;aspect-ratio:3/4;border-radius:var(--radius-2xl);overflow:hidden;box-shadow:var(--shadow-lg);cursor:pointer;"><img src="/assets/menu/menu2.png" alt="Menu Page 2" style="width:100%;height:100%;object-fit:cover;"></div>
+            <div class="menu-gallery-item" data-lightbox data-src="/assets/menu/menu3.png" data-name="Menu Page 3" style="position:relative;aspect-ratio:3/4;border-radius:var(--radius-2xl);overflow:hidden;box-shadow:var(--shadow-lg);cursor:pointer;"><img src="/assets/menu/menu3.png" alt="Menu Page 3" style="width:100%;height:100%;object-fit:cover;"></div>
+            <div class="menu-gallery-item" data-lightbox data-src="/assets/menu/menu4.png" data-name="Menu Page 4" style="position:relative;aspect-ratio:3/4;border-radius:var(--radius-2xl);overflow:hidden;box-shadow:var(--shadow-lg);cursor:pointer;"><img src="/assets/menu/menu4.png" alt="Menu Page 4" style="width:100%;height:100%;object-fit:cover;"></div>
+            <div class="menu-gallery-item" data-lightbox data-src="/assets/menu/menu5.png" data-name="Menu Page 5" style="position:relative;aspect-ratio:3/4;border-radius:var(--radius-2xl);overflow:hidden;box-shadow:var(--shadow-lg);cursor:pointer;"><img src="/assets/menu/menu5.png" alt="Menu Page 5" style="width:100%;height:100%;object-fit:cover;"></div>
+            <div class="menu-gallery-item" data-lightbox data-src="/assets/menu/menu6.png" data-name="Menu Page 6" style="position:relative;aspect-ratio:3/4;border-radius:var(--radius-2xl);overflow:hidden;box-shadow:var(--shadow-lg);cursor:pointer;"><img src="/assets/menu/menu6.png" alt="Menu Page 6" style="width:100%;height:100%;object-fit:cover;"></div>
+            <div class="menu-gallery-item" data-lightbox data-src="/assets/menu/menu7.png" data-name="Menu Page 7" style="position:relative;aspect-ratio:3/4;border-radius:var(--radius-2xl);overflow:hidden;box-shadow:var(--shadow-lg);cursor:pointer;"><img src="/assets/menu/menu7.png" alt="Menu Page 7" style="width:100%;height:100%;object-fit:cover;"></div>
+            <div class="menu-gallery-item" data-lightbox data-src="/assets/menu/menu8.png" data-name="Menu Page 8" style="position:relative;aspect-ratio:3/4;border-radius:var(--radius-2xl);overflow:hidden;box-shadow:var(--shadow-lg);cursor:pointer;"><img src="/assets/menu/menu8.png" alt="Menu Page 8" style="width:100%;height:100%;object-fit:cover;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="loyalty-section section" id="loyalty" aria-labelledby="loyalty-title">
+      <div class="noise-overlay" aria-hidden="true"></div>
+      <div class="container" style="position:relative;z-index:1;text-align:center">
+        <span class="eyebrow" style="color:rgba(200,169,126,0.6)">Members Get More</span>
+        <h2 class="section-title" id="loyalty-title" style="color:var(--color-accent)">The Kaffee Loyalty Club</h2>
+        <p style="color:rgba(240,230,211,0.65);font-size:var(--fs-lg);max-width:520px;margin:0 auto 2rem">Buy 9 coffees, get your 10th on us. Always.</p>
+        <ul class="loyalty-benefits" aria-label="Loyalty benefits">
+          <li class="loyalty-benefit">Free drink on every 10th visit</li>
+          <li class="loyalty-benefit">Birthday surprise - just show up!</li>
+          <li class="loyalty-benefit">Early access to new menu items</li>
+          <li class="loyalty-benefit">Members-only seasonal offers</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section bg-linen" id="gallery" aria-labelledby="gallery-title">
+      <div class="container">
+        <div class="section-header" data-animate="fade-up">
+          <h2 class="gallery-title-large" id="gallery-title">Tag Us @TheKaffeeNation</h2>
+        </div>
+        <div class="tag-gallery">
+          <div class="tag-gallery-row">
+            <div class="tag-gallery-item" data-lightbox data-src="/assets/images/drinksnaks/p1.jpeg" data-name="Gallery 1"><img src="/assets/images/drinksnaks/p1.jpeg" alt="Gallery 1"></div>
+            <div class="tag-gallery-item" data-lightbox data-src="/assets/images/drinksnaks/p2.jpeg" data-name="Gallery 2"><img src="/assets/images/drinksnaks/p2.jpeg" alt="Gallery 2"></div>
+            <div class="tag-gallery-item" data-lightbox data-src="/assets/images/drinksnaks/p3.jpeg" data-name="Gallery 3"><img src="/assets/images/drinksnaks/p3.jpeg" alt="Gallery 3"></div>
+            <div class="tag-gallery-item" data-lightbox data-src="/assets/images/drinksnaks/p4.jpeg" data-name="Gallery 4"><img src="/assets/images/drinksnaks/p4.jpeg" alt="Gallery 4"></div>
+            <div class="tag-gallery-item" data-lightbox data-src="/assets/images/drinksnaks/p5.jpeg" data-name="Gallery 5"><img src="/assets/images/drinksnaks/p5.jpeg" alt="Gallery 5"></div>
+            <div class="tag-gallery-item" data-lightbox data-src="/assets/images/drinksnaks/p6.jpeg" data-name="Gallery 6"><img src="/assets/images/drinksnaks/p6.jpeg" alt="Gallery 6"></div>
+            <div class="tag-gallery-item" data-lightbox data-src="/assets/images/drinksnaks/p7.jpeg" data-name="Gallery 7"><img src="/assets/images/drinksnaks/p7.jpeg" alt="Gallery 7"></div>
+            <div class="tag-gallery-item" data-lightbox data-src="/assets/images/drinksnaks/p8.jpeg" data-name="Gallery 8"><img src="/assets/images/drinksnaks/p8.jpeg" alt="Gallery 8"></div>
+            <div class="tag-gallery-item" data-lightbox data-src="/assets/images/drinksnaks/p1.jpeg" data-name="Gallery 1"><img src="/assets/images/drinksnaks/p1.jpeg" alt="Gallery 1"></div>
+            <div class="tag-gallery-item" data-lightbox data-src="/assets/images/drinksnaks/p2.jpeg" data-name="Gallery 2"><img src="/assets/images/drinksnaks/p2.jpeg" alt="Gallery 2"></div>
+            <div class="tag-gallery-item" data-lightbox data-src="/assets/images/drinksnaks/p3.jpeg" data-name="Gallery 3"><img src="/assets/images/drinksnaks/p3.jpeg" alt="Gallery 3"></div>
+            <div class="tag-gallery-item" data-lightbox data-src="/assets/images/drinksnaks/p4.jpeg" data-name="Gallery 4"><img src="/assets/images/drinksnaks/p4.jpeg" alt="Gallery 4"></div>
+            <div class="tag-gallery-item" data-lightbox data-src="/assets/images/drinksnaks/p5.jpeg" data-name="Gallery 5"><img src="/assets/images/drinksnaks/p5.jpeg" alt="Gallery 5"></div>
+            <div class="tag-gallery-item" data-lightbox data-src="/assets/images/drinksnaks/p6.jpeg" data-name="Gallery 6"><img src="/assets/images/drinksnaks/p6.jpeg" alt="Gallery 6"></div>
+            <div class="tag-gallery-item" data-lightbox data-src="/assets/images/drinksnaks/p7.jpeg" data-name="Gallery 7"><img src="/assets/images/drinksnaks/p7.jpeg" alt="Gallery 7"></div>
+            <div class="tag-gallery-item" data-lightbox data-src="/assets/images/drinksnaks/p8.jpeg" data-name="Gallery 8"><img src="/assets/images/drinksnaks/p8.jpeg" alt="Gallery 8"></div>
+          </div>
+          <div class="tag-gallery-row">
+            <div class="tag-gallery-item" data-lightbox data-src="/assets/images/drinksnaks/p9.jpeg" data-name="Gallery 9"><img src="/assets/images/drinksnaks/p9.jpeg" alt="Gallery 9"></div>
+            <div class="tag-gallery-item" data-lightbox data-src="/assets/images/drinksnaks/p10.jpeg" data-name="Gallery 10"><img src="/assets/images/drinksnaks/p10.jpeg" alt="Gallery 10"></div>
+            <div class="tag-gallery-item" data-lightbox data-src="/assets/images/drinksnaks/p11.jpeg" data-name="Gallery 11"><img src="/assets/images/drinksnaks/p11.jpeg" alt="Gallery 11"></div>
+            <div class="tag-gallery-item" data-lightbox data-src="/assets/images/drinksnaks/p12.jpeg" data-name="Gallery 12"><img src="/assets/images/drinksnaks/p12.jpeg" alt="Gallery 12"></div>
+            <div class="tag-gallery-item" data-lightbox data-src="/assets/images/drinksnaks/p13.jpeg" data-name="Gallery 13"><img src="/assets/images/drinksnaks/p13.jpeg" alt="Gallery 13"></div>
+            <div class="tag-gallery-item" data-lightbox data-src="/assets/images/drinksnaks/p14.jpeg" data-name="Gallery 14"><img src="/assets/images/drinksnaks/p14.jpeg" alt="Gallery 14"></div>
+            <div class="tag-gallery-item" data-lightbox data-src="/assets/images/drinksnaks/p15.jpeg" data-name="Gallery 15"><img src="/assets/images/drinksnaks/p15.jpeg" alt="Gallery 15"></div>
+            <div class="tag-gallery-item" data-lightbox data-src="/assets/images/drinksnaks/p16.jpeg" data-name="Gallery 16"><img src="/assets/images/drinksnaks/p16.jpeg" alt="Gallery 16"></div>
+            <div class="tag-gallery-item" data-lightbox data-src="/assets/images/drinksnaks/p9.jpeg" data-name="Gallery 9"><img src="/assets/images/drinksnaks/p9.jpeg" alt="Gallery 9"></div>
+            <div class="tag-gallery-item" data-lightbox data-src="/assets/images/drinksnaks/p10.jpeg" data-name="Gallery 10"><img src="/assets/images/drinksnaks/p10.jpeg" alt="Gallery 10"></div>
+            <div class="tag-gallery-item" data-lightbox data-src="/assets/images/drinksnaks/p11.jpeg" data-name="Gallery 11"><img src="/assets/images/drinksnaks/p11.jpeg" alt="Gallery 11"></div>
+            <div class="tag-gallery-item" data-lightbox data-src="/assets/images/drinksnaks/p12.jpeg" data-name="Gallery 12"><img src="/assets/images/drinksnaks/p12.jpeg" alt="Gallery 12"></div>
+            <div class="tag-gallery-item" data-lightbox data-src="/assets/images/drinksnaks/p13.jpeg" data-name="Gallery 13"><img src="/assets/images/drinksnaks/p13.jpeg" alt="Gallery 13"></div>
+            <div class="tag-gallery-item" data-lightbox data-src="/assets/images/drinksnaks/p14.jpeg" data-name="Gallery 14"><img src="/assets/images/drinksnaks/p14.jpeg" alt="Gallery 14"></div>
+            <div class="tag-gallery-item" data-lightbox data-src="/assets/images/drinksnaks/p15.jpeg" data-name="Gallery 15"><img src="/assets/images/drinksnaks/p15.jpeg" alt="Gallery 15"></div>
+            <div class="tag-gallery-item" data-lightbox data-src="/assets/images/drinksnaks/p16.jpeg" data-name="Gallery 16"><img src="/assets/images/drinksnaks/p16.jpeg" alt="Gallery 16"></div>
+          </div>
+        </div>
+        <div class="gallery-cta-row">
+          <a href="https://www.instagram.com/thekaffeenation/" target="_blank" rel="noopener" class="btn btn-secondary btn-lg">Follow on Instagram →</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section bg-linen" id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <div class="section-header" data-animate="fade-up">
+          <span class="eyebrow">Visit Us</span>
+          <h2 class="section-title" id="contact-title">Come Find Us</h2>
+          <p class="section-subtitle" style="margin:0 auto">Three locations across Kalyan and Ambernath. All ready to welcome you.</p>
+        </div>
+        <div class="grid-3" style="margin-top:3rem">
+          <div class="card" style="padding:2rem">
+            <h3 style="font-family:var(--font-display);font-size:var(--fs-xl);margin-bottom:0.5rem">Sai Chowk</h3>
+            <p style="font-size:var(--fs-sm);color:var(--color-text-light);margin-bottom:0.75rem">Sai Chowk, Barave Road, Kalyan</p>
+            <p style="font-family:var(--font-mono);font-size:var(--fs-sm);color:var(--color-accent);margin-bottom:0.5rem">12:00 PM - 12:00 AM Daily</p>
+            <a href="tel:+918689847120" style="display:block;color:var(--color-text-dark);margin-bottom:1.5rem;text-decoration:none">+91 86898 47120</a>
+            <a href="/branches/sai-chowk.html" class="btn btn-primary w-full" data-transition>Explore This Branch</a>
+          </div>
+          <div class="card" style="padding:2rem">
+            <h3 style="font-family:var(--font-display);font-size:var(--fs-xl);margin-bottom:0.5rem">Birla College</h3>
+            <p style="font-size:var(--fs-sm);color:var(--color-text-light);margin-bottom:0.75rem">Birla College Road, Kalyan</p>
+            <p style="font-family:var(--font-mono);font-size:var(--fs-sm);color:var(--color-accent);margin-bottom:0.5rem">12:00 PM - 12:00 AM Daily</p>
+            <a href="tel:+918767174400" style="display:block;color:var(--color-text-dark);margin-bottom:1.5rem;text-decoration:none">+91 87671 74400</a>
+            <a href="/branches/birla-college.html" class="btn btn-primary w-full" data-transition>Explore This Branch</a>
+          </div>
+          <div class="card" style="padding:2rem">
+            <h3 style="font-family:var(--font-display);font-size:var(--fs-xl);margin-bottom:0.5rem">Ambernath</h3>
+            <p style="font-size:var(--fs-sm);color:var(--color-text-light);margin-bottom:0.75rem">Shop No.5, L.G. Floor, PL No.21, Station Rd, opp. Shibu Palace, Ambernath East</p>
+            <p style="font-family:var(--font-mono);font-size:var(--fs-sm);color:var(--color-accent);margin-bottom:0.5rem">12:00 PM - 12:00 AM Daily</p>
+            <a href="tel:+918689847120" style="display:block;color:var(--color-text-dark);margin-bottom:1.5rem;text-decoration:none">+91 86898 47120</a>
+            <a href="/branches/ambernath.html" class="btn btn-primary w-full" data-transition>Explore This Branch</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" role="contentinfo">
+    <div class="footer-grid">
+      <div>
+        <span class="footer-logo">The Kaffee Nation</span>
+        <p class="footer-tagline">Where every cup tells a story.</p>
+      </div>
+      <div>
+        <span class="footer-col-title">Quick Links</span>
+        <ul class="footer-links">
+          <li><a href="#about" class="footer-link">About</a></li>
+          <li><a href="#menu" class="footer-link">Menu</a></li>
+          <li><a href="#gallery" class="footer-link">Gallery</a></li>
+          <li><a href="#branches" class="footer-link">Branches</a></li>
+          <li><a href="#contact" class="footer-link">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <span class="footer-col-title">Our Branches</span>
+        <div class="footer-branch-item">
+          <div class="footer-branch-name">Kalyan - Sai Chowk</div>
+          <div class="footer-branch-address">Sai Chowk, Barave Road, Kalyan</div>
+          <a href="tel:+918689847120" class="footer-branch-phone">+91 86898 47120</a>
+        </div>
+        <div class="footer-branch-item">
+          <div class="footer-branch-name">Kalyan - Birla College</div>
+          <div class="footer-branch-address">Birla College Road, Kalyan</div>
+          <a href="tel:+918767174400" class="footer-branch-phone">+91 87671 74400</a>
+        </div>
+        <div class="footer-branch-item">
+          <div class="footer-branch-name">Ambernath</div>
+          <div class="footer-branch-address">Shop No.5, L.G. Floor, PL No.21, Station Rd, opp. Shibu Palace, Ambernath East</div>
+          <a href="tel:+918689847120" class="footer-branch-phone">+91 86898 47120</a>
+        </div>
+      </div>
+      <div>
+        <span class="footer-col-title">Hours</span>
+        <div class="footer-hours">Timings: 12:00 PM - 12:00 AM</div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-copyright">© 2026 The Kaffee Nation. All rights reserved.</span>
+      <div class="footer-legal-links">
+        <a href="/franchise.html" class="footer-legal-link">Franchise</a>
+      </div>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/918689847120" id="whatsappBtn" class="whatsapp-btn" data-phone="918689847120" data-branch="Kaffee Nation" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.52 3.48A11.8 11.8 0 0 0 12.08 0C5.54 0 .2 5.32.2 11.87c0 2.1.55 4.15 1.6 5.96L0 24l6.34-1.66a11.82 11.82 0 0 0 5.74 1.47h.01c6.54 0 11.88-5.32 11.88-11.87 0-3.17-1.23-6.15-3.45-8.46Zm-8.44 18.3h-.01a9.87 9.87 0 0 1-5.03-1.37l-.36-.21-3.76.99 1.01-3.66-.24-.38a9.82 9.82 0 0 1-1.51-5.28C2.18 6.42 6.62 2 12.08 2c2.63 0 5.09 1.02 6.95 2.88a9.77 9.77 0 0 1 2.87 6.96c0 5.45-4.44 9.89-9.82 9.89Zm5.42-7.37c-.3-.15-1.77-.87-2.04-.96-.27-.1-.47-.15-.66.15-.2.29-.76.96-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.24-.46-2.37-1.47-.88-.78-1.48-1.75-1.65-2.04-.17-.3-.02-.45.13-.6.13-.13.3-.35.44-.52.15-.17.2-.3.3-.5.1-.2.05-.38-.03-.53-.07-.15-.66-1.6-.91-2.2-.24-.58-.48-.5-.66-.51h-.56c-.2 0-.52.08-.79.38-.27.3-1.03 1-1.03 2.44s1.06 2.84 1.2 3.04c.15.2 2.08 3.18 5.03 4.46.7.3 1.25.48 1.67.62.7.22 1.33.19 1.83.11.56-.08 1.77-.72 2.01-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.56-.35Z"/></svg>
+  </a>
+
+  <div id="cookieBanner" class="cookie-banner" role="dialog" aria-label="Cookie consent" aria-live="polite">
+    <p class="cookie-text">We use cookies to enhance your experience. By continuing, you agree to our <a href="#">Cookie Policy</a>.</p>
+    <div class="cookie-actions">
+      <button id="cookieManage" class="btn btn-ghost btn-sm">Manage</button>
+      <button id="cookieAccept" class="btn btn-primary btn-sm">Accept All</button>
+    </div>
+  </div>
+
+  <div id="lightbox" class="lightbox" role="dialog" aria-label="Image lightbox" aria-modal="true">
+    <div class="lightbox-content">
+      <button class="lightbox-close" aria-label="Close lightbox">x</button>
+      <button class="lightbox-nav prev" aria-label="Previous image"><</button>
+      <button class="lightbox-nav next" aria-label="Next image">></button>
+      <img class="lightbox-image" src="" alt="" style="transition:opacity 0.2s ease">
+      <div class="lightbox-caption"></div>
+    </div>
+  </div>
+
+  <script src="/assets/js/darkmode.js"></script>
+  <script src="/assets/js/main.js"></script>
+  <script src="/assets/js/animations.js"></script>
+  <script src="/assets/js/lightbox.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        if (location.hostname === 'localhost' || location.hostname === '127.0.0.1') {
+          navigator.serviceWorker.getRegistrations().then(function (registrations) {
+            registrations.forEach(function (registration) { registration.unregister(); });
+          });
+        } else {
+          navigator.serviceWorker.register('/service-worker.js');
+        }
+      });
+    }
+  </script>
+</body>
+</html>
