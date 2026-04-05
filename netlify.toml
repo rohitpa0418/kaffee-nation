@@ -1,0 +1,74 @@
+[[redirects]]
+  from = "/sai-chowk"
+  to = "/branches/sai-chowk.html"
+  status = 200
+
+[[redirects]]
+  from = "/birla-college"
+  to = "/branches/birla-college.html"
+  status = 200
+
+[[redirects]]
+  from = "/ambernath"
+  to = "/branches/ambernath.html"
+  status = 200
+
+[[redirects]]
+  from = "/menu"
+  to = "/index.html#menu"
+  status = 301
+
+[[redirects]]
+  from = "/reserve"
+  to = "/branches/sai-chowk.html#reservation"
+  status = 301
+
+[[redirects]]
+  from = "/contact"
+  to = "/index.html#contact"
+  status = 301
+
+[[redirects]]
+  from = "/*"
+  to = "/404.html"
+  status = 404
+
+[build]
+  publish = "."
+
+[build.environment]
+  NODE_VERSION = "18"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-XSS-Protection = "1; mode=block"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+
+[[headers]]
+  for = "/assets/css/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/assets/js/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/assets/images/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/*.html"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/service-worker.js"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"

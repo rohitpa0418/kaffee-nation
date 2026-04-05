@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>404 – Page Not Found | The Kaffee Nation</title>
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="/assets/css/global.css">
+  <link rel="stylesheet" href="/assets/css/darkmode.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Inter:wght@400;600&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
+  <script>(function(){const s=localStorage.getItem('kn_theme'),p=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',s||p)})();</script>
+  <style>
+    body { display: flex; align-items: center; justify-content: center; min-height: 100vh; background: var(--color-primary); color: white; }
+    .error-wrap { text-align: center; padding: 2rem; max-width: 560px; }
+    .error-cup { font-size: 6rem; display: block; margin-bottom: 1.5rem; animation: float 3s ease-in-out infinite; }
+    @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-15px)} }
+    .error-code { font-family: var(--font-display); font-size: clamp(4rem, 15vw, 8rem); font-weight: 800; background: linear-gradient(135deg, #F0E6D3, #C8A97E); -webkit-background-clip: text; -webkit-text-fill-color: transparent; line-height: 1; margin-bottom: 1rem; }
+    .error-title { font-family: var(--font-display); font-size: clamp(1.5rem, 4vw, 2.5rem); color: rgba(240,230,211,0.9); margin-bottom: 1rem; }
+    .error-msg { font-size: var(--fs-md); color: rgba(240,230,211,0.55); line-height: 1.7; margin-bottom: 2.5rem; font-family: var(--font-elegant); font-style: italic; }
+    .error-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+  <div class="error-wrap">
+    <span class="error-cup" aria-hidden="true">☕</span>
+    <div class="error-code">404</div>
+    <h1 class="error-title">This Cup's Gone Cold</h1>
+    <p class="error-msg">The page you're looking for has wandered off like a last-minute coffee run. It's probably at one of our branches — shall we take you back?</p>
+    <div class="error-actions">
+      <a href="/index.html" class="btn btn-primary btn-lg">← Back Home</a>
+      <a href="/branches/sai-chowk.html" class="btn btn-secondary btn-lg">Sai Chowk</a>
+      <a href="/branches/birla-college.html" class="btn btn-ghost btn-lg">Birla College</a>
+    </div>
+  </div>
+  <script src="/assets/js/darkmode.js"></script>
+</body>
+</html>
